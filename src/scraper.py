@@ -3,7 +3,7 @@ from matplotlib import pyplot as plt
 import requests
 import pandas as pd
 
-url = "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD"
+url = "https://api.worldbank.org/v2/country/IRN;DEU;USA;CHN;JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2015:2024&per_page=1000&utm_source=chatgpt.com"
 
 params = {
     "format": "json",
