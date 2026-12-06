@@ -42,7 +42,6 @@ meanGDP = (
 
 print("Average GDP Growth:")
 print(meanGDP)
-
 # Plot each country separately
 plt.figure(figsize=(12, 6))
 
@@ -71,3 +70,45 @@ plt.legend()
 plt.xticks(range(2015, 2025))
 plt.tight_layout()
 plt.show()
+
+
+# 1. Average GDP Growth
+meanGDP = (
+    cleanDF.groupby('country_name')['value']
+    .mean()
+    .sort_values(ascending=False)
+)
+
+print("\n1. Average GDP Growth:")
+print(meanGDP)
+
+print("\nHighest Average Growth:")
+print(meanGDP.head(1))
+
+
+# 2. GDP Growth Volatility
+growthVolatility = (
+    cleanDF.groupby('country_name')['value']
+    .std()
+    .sort_values(ascending=False)
+)
+
+print("\n2. GDP Growth Volatility:")
+print(growthVolatility)
+
+print("\nHighest Volatility:")
+print(growthVolatility.head(1))
+
+
+# 3. Lowest GDP Growth in 2020
+lowestGDP2020 = (
+    cleanDF[cleanDF['date'] == 2020]
+    .sort_values(by='value', ascending=True)
+)
+
+print("\n3. Lowest GDP Growth in 2020:")
+print(
+    lowestGDP2020[
+        ['country_name', 'date', 'value']
+    ].head(1).to_string(index=False)
+)
